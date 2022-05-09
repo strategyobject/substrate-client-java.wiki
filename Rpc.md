@@ -1,5 +1,3 @@
-# RPC
-
 This component contains known RPC sections and their methods that are available for Remote Calls to the node by default. Currently not all of them are implemented. 
 
 Also this component provides tools for defining such a section. These tools help to generate code for calling RPC methods or subscribing to them. This approach reduces the boilerplate code.
