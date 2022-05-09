@@ -1,5 +1,3 @@
-# Transport
-
 This component represents the transport layer of the library. It contains a low-level abstractions to handle the transport of method calls to and from Substrate based nodes. 
 
 This abstraction is inspired by a similar [component](https://polkadot.js.org/docs/api/start/create/) of the official client. 
