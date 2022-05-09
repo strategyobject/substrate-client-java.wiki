@@ -1,10 +1,10 @@
 # API
 
-`Api` provides high-level API to interact with a node in two different ways: using defined [RPC](Rpc.md)'s queries directly or accessing standard or user-defined [Pallet](Pallet.md) and its API.
+`Api` provides high-level API to interact with a node in two different ways: using defined [RPC](Rpc)'s queries directly or accessing standard or user-defined [Pallet](Pallet) and its API.
 
 ## Create an Instance
 
-`Api` requires an adjusted instance of `ProviderInterface` (follow [this link](Transport.md) to get more information about the [transport](Transport.md)).
+`Api` requires an adjusted instance of `ProviderInterface` (follow [this link](Transport) to get more information about the [transport](Transport)).
 
 ```java
 ProviderInterface wsProvider = WsProvider.builder()
