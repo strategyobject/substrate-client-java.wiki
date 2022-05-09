@@ -1,5 +1,3 @@
-# API
-
 `Api` provides high-level API to interact with a node in two different ways: using defined [RPC](Rpc)'s queries directly or accessing standard or user-defined [Pallet](Pallet) and its API.
 
 ## Create an Instance
