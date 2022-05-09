@@ -39,8 +39,8 @@ SCALE is used in many different ways:
 - serialization of parameters in RPC methods and subscriptions;
 - deserialization of results in RPC methods and subscriptions;
 - serialization of parameters in transactions;
-- serialization of keys in storages;
-- deserialization values of storages. 
+- serialization of keys in storage items;
+- deserialization values of storage items. 
 
 ## Pallet
 
