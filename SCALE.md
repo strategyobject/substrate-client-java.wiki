@@ -6,8 +6,8 @@ SCALE is used in many different ways:
 - serialization of parameters in RPC methods and subscriptions;
 - deserialization of results in RPC methods and subscriptions;
 - serialization of parameters in transactions;
-- serialization of keys in storages;
-- deserialization values of storages. 
+- serialization of keys in storage items;
+- deserialization values of storage items. 
 
 This component includes abstractions for (de-)serialization entities from/to SCALE and tools which help to generate corresponding (de-)serializers, which we call scale readers and scale writers.
 
