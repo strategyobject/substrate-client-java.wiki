@@ -8,16 +8,16 @@ This documentation also provides description of the main components included int
 
 The **Substrate Client Java Library** project comprises the following main components:
 
-- [API](Api.md) - the entry point of the client library; `Api` allows interacting with a blockchain in various ways: using RPC's queries directly or accessing Pallet and its APIs;
-- [Transport](Transport.md) contains abstractions which represent the transport layer of the API, particularly `ProviderInterface` that is required for the construction of the `Api`;
-- [RPC](Rpc.md). The RPC calls provide the backbone for the transmission of data to and from the node. This means that all Pallet APIs such as **storage**, **transaction** and other just wrap RPC calls, providing information in the encoded format as expected by the node. This component also delivers tools for the construction and definition of these APIs;
-- [SCALE](Scale.md) brings tools and abstractions which allow to define and/or generate *SCALE* codecs for entities;
-- [Pallet](Pallet.md) provides tools which allow to generate proxies to the blockchain's pallet;
-- [Storage](storage.md) contains abstractions that represent data storage structures in a blockchain.
+- [API](Api) - the entry point of the client library; `Api` allows interacting with a blockchain in various ways: using RPC's queries directly or accessing Pallet and its APIs;
+- [Transport](Transport) contains abstractions which represent the transport layer of the API, particularly `ProviderInterface` that is required for the construction of the `Api`;
+- [RPC](Rpc). The RPC calls provide the backbone for the transmission of data to and from the node. This means that all Pallet APIs such as **storage**, **transaction** and other just wrap RPC calls, providing information in the encoded format as expected by the node. This component also delivers tools for the construction and definition of these APIs;
+- [SCALE](Scale) brings tools and abstractions which allow to define and/or generate *SCALE* codecs for entities;
+- [Pallet](Pallet) provides tools which allow to generate proxies to the blockchain's pallet;
+- [Storage](storage) contains abstractions that represent data storage structures in a blockchain.
 
 ## API
 
-`Api` provides high-level API to interact with a node in two different ways: using defined [RPC](Rpc.md)'s queries directly or accessing standard or user-defined [Pallet](Pallet.md) and its API.
+`Api` provides high-level API to interact with a node in two different ways: using defined [RPC](Rpc)'s queries directly or accessing standard or user-defined [Pallet](Pallet) and its API.
 
 ## Transport
 
