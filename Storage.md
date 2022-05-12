@@ -20,7 +20,7 @@ CompletableFuture<BlockHash> blockHash = systemPallet
 
 ## Get the Value by Key(s) Starting at a Specific Block
 
-The `at` method of `StorageNMap` receives `BlockHash` of the block since which the requested value has to be sought and returned for the entry keys specified.
+The `at` method of `StorageNMap` receives `BlockHash` of the block used as a starting point for searching the requested value for the entry keys specified.
 
 The example below shows how to get **sudo** account from the `Key` storage of the `Sudo` pallet starting from the **genesis** block (the storage item has no key and returns values of `AccountId` type):
 
