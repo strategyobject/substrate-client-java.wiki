@@ -4,7 +4,7 @@ Here you can find helpful tutorials and examples how to use the substrate-client
 
 This tutorial provides information about the initial steps you have to take in order to configure you application to use our substrate-client-java library.
 
-### 1. Add dependencies.
+### 1. Add dependencies
 
 In order to use the substrate-client-java library you need to add it to you application. 
 
@@ -49,7 +49,7 @@ dependencies {
 }
 ```
 
-### 2. Initialize API.
+### 2. Initialize API
 
 In order to communicate with a blockchain node, we need to instantiate a component responsible for the transport layer. 
 
