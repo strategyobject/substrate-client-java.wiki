@@ -108,12 +108,16 @@ public interface SystemPallet {
 
 As you can see it is quite similar to the original definition in Rust. The implementation of the interface will be generated automatically at compilation time.
 
-
 Next, we need to instantiate the pallet with our Java API so we can start executing queries. 
-The code for doing this is as follows:
+The code for creating the pallet is:
 
 ```java
 SystemPallet systemPallet = api.pallet(SystemPallet.class);
+```
+
+After we have initialized the pallet, we can now access its storage items.
+Example query for accessing the `BlockHash` storage:
+```java
 BlockHash blockHash = systemPallet
         .blockHash()
         .get(BlockNumber.GENESIS)
