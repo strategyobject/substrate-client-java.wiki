@@ -9,12 +9,9 @@ Currently, only one flavour of the providers is implemented - `WsProvider`. In g
 Normally, it will not be used directly; it will rather be passed to a higher-level interface.
 
 ```java
-final WsProvider wsProvider = WsProvider.builder()
-        .setEndpoint("ws://127.0.0.1:9944")
-        .build();
-wsProvider.connect().join();
+final Supplier<ProviderInterface> wsProvider = WsProvider.builder().setEndpoint("wss://rpc.polkadot.io");
 
-try (final DefaultApi api = Api.with(wsProvider)) {
+try (final Api api = Api.with(wsProvider)) {
 //    ...
 }
 ```
