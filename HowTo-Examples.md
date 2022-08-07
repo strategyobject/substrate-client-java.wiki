@@ -26,26 +26,21 @@ repositories {
 
 Second, add substrate-client-java library's dependencies:
 ```gradle
-def substrateClientVersion = '0.1.0'
+def substrateClientVersion = '0.2.0'
 
 dependencies {
-    implementation "com.strategyobject.substrateclient:api:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:common:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:crypto:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:rpc:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:pallet:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:rpc-codegen:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:rpc-core:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:rpc-sections:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:rpc-types:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:scale:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:storage:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:transport:${substrateClientVersion}"
-    implementation "com.strategyobject.substrateclient:types:${substrateClientVersion}"
+        implementation "com.strategyobject.substrateclient:common:${substrateClientVersion}"
+        implementation "com.strategyobject.substrateclient:crypto:${substrateClientVersion}"
+        implementation "com.strategyobject.substrateclient:scale:${substrateClientVersion}"
+        implementation "com.strategyobject.substrateclient:transport:${substrateClientVersion}"
+        implementation "com.strategyobject.substrateclient:rpc:${substrateClientVersion}"
+        implementation "com.strategyobject.substrateclient:rpc-api:${substrateClientVersion}"
+        implementation "com.strategyobject.substrateclient:pallet:${substrateClientVersion}"
+        implementation "com.strategyobject.substrateclient:api:${substrateClientVersion}"
 
-    annotationProcessor "com.strategyobject.substrateclient:rpc-codegen:${substrateClientVersion}"
-    annotationProcessor "com.strategyobject.substrateclient:pallet-codegen:${substrateClientVersion}"
-    annotationProcessor "com.strategyobject.substrateclient:scale-codegen:${substrateClientVersion}"
+        annotationProcessor "com.strategyobject.substrateclient:scale-codegen:${substrateClientVersion}"
+        annotationProcessor "com.strategyobject.substrateclient:rpc-codegen:${substrateClientVersion}"
+        annotationProcessor "com.strategyobject.substrateclient:pallet-codegen:${substrateClientVersion}"
 }
 ```
 
@@ -57,10 +52,7 @@ Here we use the same concept of [providers](https://polkadot.js.org/docs/api/sta
 
 Currently the **WebSocket** provider is the only type that is implemented by our Java API. You can use it like shown in this example:
 ```java
-WsProvider wsProvider = WsProvider.builder()
-    .setEndpoint("ws://127.0.0.1:9944")
-    .build();
-wsProvider.connect().join();
+Supplier<ProviderInterface> wsProvider = WsProvider.builder().setEndpoint("ws://127.0.0.1:9944");
 ```
 
 Use the `Api.with` method to create the API, as shown below:
@@ -112,7 +104,7 @@ Next, we need to instantiate the pallet with our Java API so we can start execut
 The code for creating the pallet is:
 
 ```java
-SystemPallet systemPallet = api.pallet(SystemPallet.class);
+System systemPallet = api.pallet(System.class);
 ```
 
 After we have initialized the pallet, we can now access its storage items.
