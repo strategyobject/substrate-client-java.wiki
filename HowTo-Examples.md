@@ -57,14 +57,60 @@ Supplier<ProviderInterface> wsProvider = WsProvider.builder().setEndpoint("ws://
 
 Use the `Api.with` method to create the API, as shown below:
 ```java
-Api api = Api.with(wsProvider);
+Api api = Api.with(wsProvider).build().join();
 ```
 
-Now we have the API initialized.
+### 3. Register custom readers, writers, event, etc.
+
+The client library have the following registries:
+- ScaleReaderRegistry
+- ScaleWriterRegistry
+- RpcDecoderRegistry
+- RpcEncoderRegistry
+- EventRegistry
+
+All readers, writers, encoders, decoders and events found in library are registered automatically at startup. Custom objects have to registered during the api configuration with `ApiBuilder.configure()` method.
+
+For example, to register all events in a package **"com.example"**:
+```java
+try (Api api = Api.with(wsProvider)
+        .configure(defaultModule ->
+                defaultModule.configureEventRegistry(registry ->
+                        registry.registerAnnotatedFrom("com.example")))
+        .build()
+        .join()) {
+// ...
+}
+```
+
+Now we have the API ready for action.
+
+## Make RPC call
+
+This tutorial explains how to make an RPC call. First, you need to define a corresponding RPC interface. Here is an example code of a "system" interface with a single "accountNextIndex" call:
+
+```java
+@RpcInterface("system")
+public interface System {
+
+    @RpcCall("accountNextIndex")
+    CompletableFuture<Index> accountNextIndex(AccountId accountId);
+}
+```
+
+Second, you need to instantiate an RPC interface with `api.rpc()` method:
+```java
+final System system = api.rpc(System.class);
+```
+
+And then execute a call:
+```java
+final Index index = system.accountNextIndex(aliceAccountId).join();
+```
 
 ## Access Storage Items
 
-This tutorial provides an example how to read a storage structures from a pallet.
+This tutorial provides an example on how to read a storage structures from a pallet.
 
 Our API uses a declarative approach and code generation. In order to access a substrate pallet, you have to describe it with a Java interface. 
 
