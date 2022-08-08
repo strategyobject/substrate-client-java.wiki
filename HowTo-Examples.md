@@ -161,3 +161,24 @@ BlockHash blockHash = systemPallet
         .get(BlockNumber.GENESIS)
         .join();
 ```
+
+## Listen to events
+
+The `Events` storage is defined in System pallet, so in order to listen to the events you need to subscribe to that storage. More information on Storage api can be found on [[Storage]] page.
+```java
+Supplier<CompletableFuture<Boolean>> unsubscribe = api.pallet(System.class)
+    .events()
+    .subscribe((exception, block, eventRecords, keys) -> {
+        eventRecords.forEach(x -> out.printf("%s::(phase={\"ApplyExtrinsic\":%s})%n",
+            x.getEvent().getEvent().getClass().getSimpleName(),
+            x.getPhase().getApplyExtrinsicIndex()));
+    }, Arg.EMPTY)
+    .join();
+```
+
+The `getEvent()` method of `EventRecord` contains a reference to `EventDescriptor`, an intermediate class containing the name of the pallet that the event corresponds to, its index within the pallet, and a reference to the deserialized event itself.
+
+Don't forget to unsubscribe:
+```java
+unsubscribe.get().join();
+```
