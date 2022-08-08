@@ -70,6 +70,24 @@ Where:
 
 More information can be found on [[Storage]] page.
 
+## Event
+
+The `Event` annotation indicates the event of the pallet. The annotation is applicable to a class representing a pallet's event DTO. The class has to be SCALE readable, meaning that a corresponding SCALE reader has to be registered either manually or automatically with `@ScaleReader` or `@AutoRegister`.
+
+```java
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Event {
+    int index();
+    
+    String pallet() default "";
+}
+```
+
+Where:
+- `index()` returns an index of the event in a pallet;
+- `pallet()` returns the name of a pallet. If annotated class is nested within an interface annotated with `@Pallet`, this parameter can be omitted. A name specified in the `@Pallet` annotation will be used in this case;
+
 ## Create an Instance of a Pallet
 
 Normally the instance of the pallet is being resolved via the method `Api.pallet`.
