@@ -68,7 +68,7 @@ Where:
 - `TwoX64Concat` - the TwoX 64 Concat hash algorithm;
 - `Identity` - the Identity hash algorithm.
 
-More information can be found on [Storage](../Storage)  page.
+More information can be found on [[Storage]] page.
 
 ## Create an Instance of a Pallet
 
