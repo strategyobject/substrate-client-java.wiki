@@ -72,7 +72,7 @@ More information can be found on [[Storage]] page.
 
 ## Event
 
-The `Event` annotation indicates the event of the pallet. The annotation is applicable to a class representing a pallet's event DTO. The class has to be SCALE readable, meaning that a corresponding SCALE reader has to be registered either manually or automatically with `@ScaleReader` or `@AutoRegister`.
+The `Event` annotation indicates the event of the pallet. The annotation is applicable to a class representing a pallet's event DTO. The class has to be SCALE readable, meaning that a corresponding SCALE reader has to be registered either manually or automatically with `@ScaleReader` or `@AutoRegister`. Events in turn also have to be registered in the EventRegistry. More information on the registrations can be found on [[HowTo-Examples]] page
 
 ```java
 @Target(ElementType.TYPE)
