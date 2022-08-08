@@ -12,8 +12,7 @@ The **Substrate Client Java Library** project comprises the following main compo
 - [Transport](Transport) contains abstractions which represent the transport layer of the API, particularly `ProviderInterface` that is required for the construction of the `Api`;
 - [RPC](Rpc). The RPC calls provide the backbone for the transmission of data to and from the node. This means that all Pallet APIs such as **storage**, **transaction** and other just wrap RPC calls, providing information in the encoded format as expected by the node. This component also delivers tools for the construction and definition of these APIs;
 - [SCALE](Scale) brings tools and abstractions which allow to define and/or generate *SCALE* codecs for entities;
-- [Pallet](Pallet) provides tools which allow to generate proxies to the blockchain's pallet;
-- [Storage](storage) contains abstractions that represent data storage structures in a blockchain.
+- [Pallet](Pallet) provides tools which allow to generate proxies to the blockchain's pallet to access it's data storage structures, events, etc.;
 
 ## API
 
@@ -44,8 +43,4 @@ SCALE is used in many different ways:
 
 ## Pallet
 
-This component provides tools which make possible **proxies** to be generated to the blockchain's pallet.
-
-## Storage
-
-This component contains abstractions which allow to interact with blockchain's data storage items.
+This component provides tools which make possible **proxies** to be generated to the blockchain's pallet to access it's data storage structures, events, etc.
