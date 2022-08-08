@@ -4,7 +4,7 @@ The annotation processor will generate proper implementations for the interfaces
 
 ## Define a Pallet
 
-There is an example how to define the pallet **"System"** that has the storage **"BlockHash"**.
+There is an example how to define the pallet **"System"** that has the storage **"BlockHash"** and 2 events **"ExtrinsicSuccess"** and **"ExtrinsicFailed"**.
 
 ```java
 @Pallet("System")
@@ -18,6 +18,23 @@ public interface SystemPallet {
                     )
             })
     StorageNMap<BlockHash> blockHash();
+
+    @Event(index = 0)
+    @Getter
+    @Setter
+    @ScaleReader
+    class ExtrinsicSuccess {
+        private DispatchInfo dispatchInfo;
+    }
+
+    @Event(index = 1)
+    @Getter
+    @Setter
+    @ScaleReader
+    class ExtrinsicFailed {
+        private DispatchError dispatchError;
+        private DispatchInfo dispatchInfo;
+    }
 }
 ```
 
