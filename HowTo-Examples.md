@@ -69,7 +69,7 @@ The client library have the following registries:
 - RpcEncoderRegistry
 - EventRegistry
 
-All readers, writers, encoders, decoders and events found in library are registered automatically at startup. Custom objects have to registered during the api configuration with `ApiBuilder.configure()` method.
+All readers, writers, encoders, decoders and events found in the library are registered automatically at startup. Custom objects have to be registered during the api configuration with `ApiBuilder.configure()` method.
 
 For example, to register all events in a package **"com.example"**:
 ```java
@@ -110,7 +110,7 @@ final Index index = system.accountNextIndex(aliceAccountId).join();
 
 ## Access Storage Items
 
-This tutorial provides an example on how to read a storage structures from a pallet.
+This tutorial provides an example of how to read storage structures from a pallet.
 
 Our API uses a declarative approach and code generation. In order to access a substrate pallet, you have to describe it with a Java interface. 
 
@@ -164,7 +164,7 @@ BlockHash blockHash = systemPallet
 
 ## Listen to events
 
-The `Events` storage is defined in System pallet, so in order to listen to the events you need to subscribe to that storage. More information on Storage api can be found on [[Storage]] page.
+The `Events` storage is defined in System pallet, so in order to listen to the events you need to subscribe to that storage. More information on Storage API can be found on [[Storage]] page.
 ```java
 Supplier<CompletableFuture<Boolean>> unsubscribe = api.pallet(System.class)
     .events()
@@ -176,7 +176,7 @@ Supplier<CompletableFuture<Boolean>> unsubscribe = api.pallet(System.class)
     .join();
 ```
 
-The `getEvent()` method of `EventRecord` contains a reference to `EventDescriptor`, an intermediate class containing the name of the pallet that the event corresponds to, its index within the pallet, and a reference to the deserialized event itself.
+The `getEvent()` method of `EventRecord` contains a reference to `EventDescriptor`, an intermediate class containing the **name of the pallet** that the event corresponds to, **its index within the pallet**, and a **reference to the deserialized event** itself.
 
 Don't forget to unsubscribe:
 ```java
