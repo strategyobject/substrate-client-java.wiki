@@ -34,13 +34,16 @@ public interface Chain {
 Where:
 - `RpcInterface` indicates an RPC section and its `value()` is the name of the section;
 - `RpcCall` indicates the RPC method and its `value()` is the name of the method;
-- `RpcSubscription` indicates the RPC subscription, `type()` is the type of the subscription, `subscribeMethod` - the name of the method to subscribe, `unsubscribeMethod` - the name of the method to unsubscribe.
+- `RpcSubscription` indicates the RPC subscription: 
+  - `type()` is the type of the subscription; 
+  - `subscribeMethod` - the name of the method to subscribe; 
+  - `unsubscribeMethod` - the name of the method to unsubscribe.
 
 Parameters of RPC methods or subscriptions including the return parameters are encoded/decoded to/from [SCALE](Scale) (if they are annotated properly) or encoded/decoded to/from [`RpcObject`](#rpc-objects).
 
 ## Create an Instance of a Section
 
-`RpcGeneratedSectionFactory` allows to create an instance of a section. The method `RpcGeneratedSectionFactory.create` requires the class of the section and an instance of the `ProviderInterface`.
+`RpcGeneratedSectionFactory` allows to create an instance of a section. The `RpcGeneratedSectionFactory.create` method requires the class of the section and an instance of the `ProviderInterface`.
 
 Example:
 
